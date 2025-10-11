@@ -1,19 +1,15 @@
-// app.js
+require('dotenv').config();
 const express = require('express');
-const config = require('./config');
 const cors = require('cors');
 
-// Importar rutas
+const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 
 const app = express();
-
-// Configuración
-app.set('port', config.app.port);
 app.use(cors());
 app.use(express.json());
 
-// Usar las rutas de usuarios
-app.use('/usuarios', userRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 
 module.exports = app;

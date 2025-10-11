@@ -1,10 +1,9 @@
-// routes/userRoutes.js
 const express = require('express');
 const router = express.Router();
+const { verifyToken } = require('../controllers/authController');
 const userController = require('../controllers/userController');
 
-// Rutas de usuarios
-router.post('/', userController.guardarUsuario);
-router.get('/', userController.obtenerUsuarios);
+// Rutas protegidas
+router.get('/perfil', verifyToken, userController.getPerfil);
 
 module.exports = router;

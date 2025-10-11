@@ -1,11 +1,5 @@
-//crear cosntante app que sera requerida y la ruta 
-
 const app = require('./src/app');
 
-//inicializar nuestro servirdo 
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, () => console.log(`Servidor corriendo en puerto ${PORT}`));
 
-app.listen(app.get('port'), ()=> {
-
-    console.log("servidor escuchando en el puerto", app.get('port'));
-
-});
